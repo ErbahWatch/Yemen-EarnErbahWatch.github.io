@@ -1,1 +1,175 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اربح وشاهد</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f1f5f1;
+ color:#173d2a;
+}
+header{
+ background:#176b40;
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+header h1{color:#f4d36a;margin:0 0 8px}
+header p{margin:0}
+.container{max-width:600px;margin:20px auto;padding:12px}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:20px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #00000010;
+}
+.balance{
+ background:#176b40;
+ color:white;
+ text-align:center;
+}
+.balance h2{color:#f4d36a;margin:5px}
+.number{font-size:32px;font-weight:bold}
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px 18px;
+ background:#176b40;
+ color:white;
+ font-size:16px;
+ width:100%;
+ margin-top:10px;
+ cursor:pointer;
+}
+button.gold{background:#d4a92e;color:#183d29}
+button:disabled{opacity:.5}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ margin-top:10px;
+ font-size:16px;
+}
+h3{margin-top:0;color:#176b40}
+.notice{
+ background:#fff7dd;
+ border-right:4px solid #d4a92e;
+ padding:12px;
+ border-radius:8px;
+ font-size:13px;
+ line-height:1.8;
+}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>اربح وشاهد</h1>
+<p>منصة عربية للمهام والمكافآت</p>
+</header>
+
+<div class="container">
+
+<div class="card balance">
+<p>رصيدك التجريبي</p>
+<div class="number" id="balance">0</div>
+<p>نقطة</p>
+</div>
+
+<div class="card">
+<h3>🎬 مشاهدة الفيديوهات</h3>
+<p>جرّب نظام مشاهدة الفيديوهات وجمع النقاط.</p>
+<div id="videoStatus">لم تبدأ أي مشاهدة بعد.</div>
+<button class="gold" id="watchBtn" onclick="watchVideo()">
+ابدأ مشاهدة تجريبية
+</button>
+</div>
+
+<div class="card">
+<h3>👥 دعوة الأصدقاء</h3>
+<p>شارك رابط المنصة مع أصدقائك.</p>
+<input id="refLink" readonly>
+<button onclick="copyLink()">نسخ رابط المشاركة</button>
+</div>
+
+<div class="card">
+<h3>💰 طلب السحب</h3>
+<p>هذه واجهة تجريبية فقط، ولا يتم إرسال أموال حقيقية.</p>
+<input id="wallet" placeholder="أدخل عنوان محفظتك عند تفعيل الخدمة">
+<button class="gold" onclick="withdraw()">طلب سحب تجريبي</button>
+</div>
+
+<div class="card">
+<h3>📋 التعليمات</h3>
+<p>1- شاهد الفيديوهات عند تفعيل الإعلانات.</p>
+<p>2- اجمع النقاط من المهام المتاحة.</p>
+<p>3- تابع رصيدك ومكافآتك.</p>
+<div class="notice">
+تنبيه: الرصيد والنقاط في هذا الإصدار تجريبية وليست أموالاً قابلة للسحب. لا تودع أموالاً ولا تشارك كلمات مرورك.
+</div>
+</div>
+
+</div>
+
+<footer>
+اربح وشاهد © 2026
+</footer>
+
+<script>
+let balance = 0;
+let watching = false;
+
+document.getElementById("refLink").value =
+window.location.href + "?ref=demo";
+
+function watchVideo(){
+ if(watching) return;
+ watching=true;
+ const btn=document.getElementById("watchBtn");
+ const status=document.getElementById("videoStatus");
+ btn.disabled=true;
+ let seconds=5;
+ status.textContent="مشاهدة تجريبية... "+seconds+" ثوانٍ";
+ const timer=setInterval(()=>{
+  seconds--;
+  status.textContent="مشاهدة تجريبية... "+seconds+" ثوانٍ";
+  if(seconds<=0){
+   clearInterval(timer);
+   balance+=10;
+   document.getElementById("balance").textContent=balance;
+   status.textContent="اكتملت التجربة! أضيفت 10 نقاط تجريبية.";
+   btn.disabled=false;
+   watching=false;
+  }
+ },1000);
+}
+
+function copyLink(){
+ const field=document.getElementById("refLink");
+ field.select();
+ field.setSelectionRange(0,99999);
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(field.value)
+   .then(()=>alert("تم نسخ الرابط"));
+ }else{
+  document.execCommand("copy");
+  alert("تم نسخ الرابط");
+ }
+}
+
+function withdraw(){
+ alert("خدمة السحب لم يتم تفعيلها بعد. هذه نسخة تجريبية.");
+}
+</script>
+
+</body>
+</html>
