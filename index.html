@@ -170,6 +170,16 @@ function withdraw(){
  alert("خدمة السحب لم يتم تفعيلها بعد. هذه نسخة تجريبية.");
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
 
+const SUPABASE_KEY = "sb_publishable_R65aHj4uaIkYaBMQa5f_dA_j7lxWDOJ ";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+ </script>
 </body>
 </html>
