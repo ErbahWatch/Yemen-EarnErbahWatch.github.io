@@ -173,8 +173,20 @@ function withdraw(){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-const SUPABASE_KEY = "sb_publishable_R65aHj4uaIkYaBMQa5f_dA_j7lxWDOJ ";
+<script>
+const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
+
+const SUPABASE_KEY = "ضع مفتاح Publishable هنا";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("ErbahWatch connected to Supabase");
+</script>;
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
