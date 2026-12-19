@@ -1,197 +1,192 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اربح وشاهد</title>
+<title>أربح وشاهد | ErbahWatch</title>
+<meta name="description" content="منصة أربح وشاهد للتعرف على فرص الربح المجانية من الإنترنت">
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f1f5f1;
- color:#173d2a;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
 }
 header{
- background:#176b40;
+ background:#115e59;
  color:white;
+ padding:22px 15px;
  text-align:center;
- padding:25px 15px;
 }
-header h1{color:#f4d36a;margin:0 0 8px}
-header p{margin:0}
-.container{max-width:600px;margin:20px auto;padding:12px}
+header h1{margin:0;font-size:28px}
+nav{
+ background:#0f766e;
+ padding:12px;
+ text-align:center;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 10px;
+}
+.hero{
+ background:white;
+ margin:20px auto;
+ padding:30px 15px;
+ text-align:center;
+ max-width:900px;
+ border-radius:12px;
+}
+.hero h2{color:#0f766e}
+.notice{
+ background:#fef3c7;
+ padding:15px;
+ margin:15px auto;
+ max-width:900px;
+ border-radius:10px;
+}
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:15px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
 .card{
  background:white;
- border-radius:14px;
+ border-radius:12px;
  padding:20px;
- margin-bottom:15px;
- box-shadow:0 3px 12px #00000010;
+ box-shadow:0 2px 8px #0001;
 }
-.balance{
- background:#176b40;
+.card h3{color:#0f766e}
+.card a{
+ display:inline-block;
+ background:#0f766e;
+ color:white;
+ padding:10px 18px;
+ border-radius:7px;
+ text-decoration:none;
+}
+section{margin-bottom:25px}
+footer{
+ background:#115e59;
  color:white;
  text-align:center;
+ padding:20px;
+ margin-top:30px;
 }
-.balance h2{color:#f4d36a;margin:5px}
-.number{font-size:32px;font-weight:bold}
-button{
- border:0;
- border-radius:9px;
- padding:13px 18px;
- background:#176b40;
- color:white;
- font-size:16px;
- width:100%;
- margin-top:10px;
- cursor:pointer;
-}
-button.gold{background:#d4a92e;color:#183d29}
-button:disabled{opacity:.5}
-input{
- width:100%;
- padding:13px;
- border:1px solid #ccc;
- border-radius:8px;
- margin-top:10px;
- font-size:16px;
-}
-h3{margin-top:0;color:#176b40}
-.notice{
- background:#fff7dd;
- border-right:4px solid #d4a92e;
- padding:12px;
- border-radius:8px;
- font-size:13px;
- line-height:1.8;
-}
-footer{text-align:center;padding:20px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>اربح وشاهد</h1>
-<p>منصة عربية للمهام والمكافآت</p>
+<h1>💰 أربح وشاهد</h1>
+<p>ErbahWatch</p>
 </header>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#opportunities">فرص الربح</a>
+<a href="#safety">الأمان</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>اربح من الإنترنت بدون إيداع</h2>
+<p>دليلك للتعرف على مواقع وتطبيقات الربح المجانية.</p>
+</div>
+
+<div class="notice">
+⚠️ تحذير: لا تدفع أموالاً مقابل الاشتراك في مواقع الربح، ولا تشارك كلمات المرور أو بياناتك السرية.
+</div>
 
 <div class="container">
 
-<div class="card balance">
-<p>رصيدك التجريبي</p>
-<div class="number" id="balance">0</div>
-<p>نقطة</p>
+<section id="opportunities">
+<h2>📋 فرص الربح</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Toloka</h3>
+<p>مهام صغيرة وتقييم بيانات وتدريب الذكاء الاصطناعي.</p>
+<a href="https://toloka.ai/" target="_blank">زيارة الموقع</a>
 </div>
 
 <div class="card">
-<h3>🎬 مشاهدة الفيديوهات</h3>
-<p>جرّب نظام مشاهدة الفيديوهات وجمع النقاط.</p>
-<div id="videoStatus">لم تبدأ أي مشاهدة بعد.</div>
-<button class="gold" id="watchBtn" onclick="watchVideo()">
-ابدأ مشاهدة تجريبية
-</button>
+<h3>ySense</h3>
+<p>استطلاعات ومهام عبر الإنترنت.</p>
+<a href="https://www.ysense.com/" target="_blank">زيارة الموقع</a>
 </div>
 
 <div class="card">
-<h3>👥 دعوة الأصدقاء</h3>
-<p>شارك رابط المنصة مع أصدقائك.</p>
-<input id="refLink" readonly>
-<button onclick="copyLink()">نسخ رابط المشاركة</button>
+<h3>Swagbucks</h3>
+<p>مكافآت مقابل بعض الأنشطة والاستطلاعات المتاحة.</p>
+<a href="https://www.swagbucks.com/" target="_blank">زيارة الموقع</a>
 </div>
 
-<div class="card">
-<h3>💰 طلب السحب</h3>
-<p>هذه واجهة تجريبية فقط، ولا يتم إرسال أموال حقيقية.</p>
-<input id="wallet" placeholder="أدخل عنوان محفظتك عند تفعيل الخدمة">
-<button class="gold" onclick="withdraw()">طلب سحب تجريبي</button>
 </div>
+</section>
 
+<section id="safety">
+<h2>🛡️ قواعد الأمان</h2>
 <div class="card">
-<h3>📋 التعليمات</h3>
-<p>1- شاهد الفيديوهات عند تفعيل الإعلانات.</p>
-<p>2- اجمع النقاط من المهام المتاحة.</p>
-<p>3- تابع رصيدك ومكافآتك.</p>
-<div class="notice">
-تنبيه: الرصيد والنقاط في هذا الإصدار تجريبية وليست أموالاً قابلة للسحب. لا تودع أموالاً ولا تشارك كلمات مرورك.
+<p>• لا تدفع رسوم تسجيل أو إيداع.</p>
+<p>• تحقق من توفر السحب في بلدك قبل العمل.</p>
+<p>• لا تستخدم VPN للتحايل على شروط المواقع.</p>
+<p>• لا تصدق وعود الأرباح المضمونة.</p>
 </div>
+</section>
+
+<section>
+<h2>📡 حالة الاتصال</h2>
+<div class="card">
+<p id="connection">جارٍ فحص الاتصال...</p>
 </div>
+</section>
 
 </div>
 
 <footer>
-اربح وشاهد © 2026
+<p>© 2026 ErbahWatch - أربح وشاهد</p>
+<p>فرص مجانية ومعلومات موثوقة</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let balance = 0;
-let watching = false;
+const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
+const SUPABASE_KEY = "sb_publishable_R65aHj4uaIkYaBMQa5f_dA_j7lxWDOJ";
 
-document.getElementById("refLink").value =
-window.location.href + "?ref=demo";
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function watchVideo(){
- if(watching) return;
- watching=true;
- const btn=document.getElementById("watchBtn");
- const status=document.getElementById("videoStatus");
- btn.disabled=true;
- let seconds=5;
- status.textContent="مشاهدة تجريبية... "+seconds+" ثوانٍ";
- const timer=setInterval(()=>{
-  seconds--;
-  status.textContent="مشاهدة تجريبية... "+seconds+" ثوانٍ";
-  if(seconds<=0){
-   clearInterval(timer);
-   balance+=10;
-   document.getElementById("balance").textContent=balance;
-   status.textContent="اكتملت التجربة! أضيفت 10 نقاط تجريبية.";
-   btn.disabled=false;
-   watching=false;
+async function checkConnection(){
+  const status = document.getElementById("connection");
+
+  try{
+    const { error } = await db
+      .from("tasks")
+      .select("id")
+      .limit(1);
+
+    if(error){
+      status.textContent = "تعذر قراءة البيانات: " + error.message;
+    }else{
+      status.textContent = "متصل بقاعدة بيانات Supabase بنجاح ✅";
+    }
+  }catch(e){
+    status.textContent = "تعذر الاتصال بقاعدة البيانات.";
   }
- },1000);
 }
 
-function copyLink(){
- const field=document.getElementById("refLink");
- field.select();
- field.setSelectionRange(0,99999);
- if(navigator.clipboard){
-  navigator.clipboard.writeText(field.value)
-   .then(()=>alert("تم نسخ الرابط"));
- }else{
-  document.execCommand("copy");
-  alert("تم نسخ الرابط");
- }
-}
-
-function withdraw(){
- alert("خدمة السحب لم يتم تفعيلها بعد. هذه نسخة تجريبية.");
-}
+checkConnection();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
-
-const SUPABASE_KEY = "ضع مفتاح Publishable هنا";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("ErbahWatch connected to Supabase");
-</script>;
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
- </script>
 </body>
 </html>
