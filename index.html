@@ -22,7 +22,11 @@ nav a{color:white;text-decoration:none;margin:0 10px;display:inline-block}
 .card{background:white;border-radius:12px;padding:20px;box-shadow:0 2px 8px #0001;margin-bottom:12px}
 .card h3{color:var(--green2);margin-top:0}
 .card a,.btn{display:inline-block;background:var(--green2);color:white;padding:9px 16px;border:0;border-radius:7px;text-decoration:none;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.65;cursor:wait}
 .status{padding:12px;border-radius:8px;background:#e2e8f0;overflow-wrap:anywhere}
+.status::before{content:"";display:inline-block;width:.6em;height:.6em;margin-inline-end:.5em;border-radius:50%;background:currentColor}
+.status[data-state="connected"]{background:#ccfbf1;color:var(--green)}
+.status[data-state="error"]{background:#fee2e2;color:#991b1b}
 .muted{color:#64748b;font-size:14px}
 .task{border:1px solid #e2e8f0;border-radius:9px;padding:12px;margin:10px 0;background:#fff}
 footer{background:var(--green);color:white;text-align:center;padding:20px;margin-top:30px}
@@ -77,7 +81,7 @@ section{margin-bottom:25px}
     <section id="tasks">
       <h2>🧩 المهام المنشورة في قاعدة البيانات</h2>
       <div class="card">
-        <p id="connection" class="status" role="status">جارٍ فحص الاتصال...</p>
+        <p id="connection" class="status" role="status" data-state="loading">جارٍ فحص الاتصال بقاعدة Supabase وقراءة المهام...</p>
         <div id="tasks-list"><p class="muted">سيتم عرض المهام هنا إذا سمحت سياسات قاعدة البيانات بقراءتها.</p></div>
         <button class="btn" id="reload-tasks" type="button">إعادة تحميل المهام</button>
         <p class="muted">هذه الصفحة تعرض المهام فقط. لا يوجد فيها نظام تسجيل أو إضافة رصيد أو سحب أموال حتى الآن.</p>
@@ -102,75 +106,82 @@ section{margin-bottom:25px}
   <p>فرص مجانية ومعلومات موثوقة</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://kuoentitdjhinubsoaov.supabase.co";
-const SUPABASE_KEY = "sb_publishable_R65aHj4uaIkYaBMQa5f_dA_j7lxWDOJ";
-
 const connection = document.getElementById("connection");
 const tasksList = document.getElementById("tasks-list");
 const reloadButton = document.getElementById("reload-tasks");
 
-async function startApp() {
-  if (!window.supabase) {
-    connection.textContent = "تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.";
-    return;
-  }
+const taskErrors = new Map([
+  ["configuration", "إعدادات اتصال Supabase غير مكتملة أو غير صالحة على Netlify."],
+  ["credentials", "تعذر التحقق من مفتاح الوصول إلى Supabase."],
+  ["table_unavailable", "جدول public.tasks غير متاح عبر واجهة Supabase."],
+  ["read_denied", "صلاحيات Supabase تمنع القراءة من جدول المهام."],
+  ["connection_failed", "تعذر الاتصال بقاعدة Supabase."],
+  ["timeout", "انتهت مهلة الاتصال بقاعدة Supabase. حاول إعادة التحميل."],
+]);
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  async function loadTasks() {
-    connection.textContent = "جارٍ الاتصال بقاعدة البيانات...";
-    tasksList.innerHTML = "";
-    try {
-      const { data, error } = await db
-        .from("tasks")
-        .select("*")
-        .limit(30);
-
-      if (error) {
-        connection.textContent = "تعذر قراءة المهام: " + error.message +
-          " — قد تحتاج إلى إعداد سياسة قراءة (RLS) لجدول tasks.";
-        return;
-      }
-
-      connection.textContent = "تم الاتصال بقاعدة Supabase بنجاح ✅";
-      if (!data || data.length === 0) {
-        tasksList.innerHTML = "<p class='muted'>الاتصال ناجح، لكن لا توجد مهام متاحة للعرض أو لا توجد بيانات منشورة.</p>";
-        return;
-      }
-
-      data.forEach((task) => {
-        const item = document.createElement("article");
-        item.className = "task";
-
-        const heading = document.createElement("h3");
-        heading.textContent = task.title || task.name || "مهمة";
-
-        const description = document.createElement("p");
-        description.textContent = task.description || "لا يوجد وصف لهذه المهمة.";
-
-        item.appendChild(heading);
-        item.appendChild(description);
-
-        if (task.reward !== undefined && task.reward !== null) {
-          const reward = document.createElement("p");
-          reward.textContent = "المكافأة: " + task.reward;
-          item.appendChild(reward);
-        }
-
-        tasksList.appendChild(item);
-      });
-    } catch (err) {
-      connection.textContent = "حدث خطأ أثناء الاتصال. تحقق من الإنترنت وإعدادات Supabase.";
-    }
-  }
-
-  reloadButton.addEventListener("click", loadTasks);
-  await loadTasks();
+function setConnection(state, message) {
+  connection.dataset.state = state;
+  connection.textContent = message;
 }
 
-startApp();
+function renderTask(task) {
+  const item = document.createElement("article");
+  item.className = "task";
+
+  const heading = document.createElement("h3");
+  heading.textContent = task.title || "مهمة";
+
+  const description = document.createElement("p");
+  description.textContent = task.description || "لا يوجد وصف لهذه المهمة.";
+  item.append(heading, description);
+
+  if (task.reward !== undefined && task.reward !== null) {
+    const reward = document.createElement("p");
+    reward.textContent = "المكافأة: " + task.reward;
+    item.appendChild(reward);
+  }
+
+  return item;
+}
+
+async function loadTasks() {
+  setConnection("loading", "جارٍ فحص الاتصال بقاعدة Supabase وقراءة المهام...");
+  tasksList.replaceChildren();
+  reloadButton.disabled = true;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch("/api/tasks", { cache: "no-store", signal: controller.signal });
+    const data = await response.json();
+    if (!response.ok || !Array.isArray(data?.tasks)) {
+      setConnection("error", taskErrors.get(data?.error) || "تعذر قراءة المهام من Supabase. حاول إعادة التحميل.");
+      return;
+    }
+
+    if (data.tasks.length > 0) {
+      tasksList.append(...data.tasks.map(renderTask));
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "لا توجد مهام متاحة للعرض حالياً.";
+      tasksList.appendChild(empty);
+    }
+    setConnection("connected", "تم الاتصال بقاعدة Supabase وقراءة جدول المهام بنجاح.");
+  } catch (error) {
+    const message = error.name === "AbortError"
+      ? taskErrors.get("timeout")
+      : "تعذر الوصول إلى خدمة المهام. تحقق من اتصال الإنترنت وحاول إعادة التحميل.";
+    setConnection("error", message);
+  } finally {
+    clearTimeout(timeout);
+    reloadButton.disabled = false;
+  }
+}
+
+reloadButton.addEventListener("click", loadTasks);
+loadTasks();
 </script>
 </body>
 </html>
